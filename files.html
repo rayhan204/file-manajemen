@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manajemen Berkas</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/files.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="dashboard.html"><i class="fas fa-chart-line"></i> Dashboard</a>
+    <a href="files.html"><i class="fas fa-folder"></i> Manajemen Berkas</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- STATISTICS -->
+  <section>
+    <div class="stats">
+      <div class="stat-item">
+        <h4>Total Berkas</h4>
+        <p id="statTotal">0</p>
+      </div>
+      <div class="stat-item">
+        <h4>Total Ukuran</h4>
+        <p id="statSize">0 KB</p>
+      </div>
+      <div class="stat-item">
+        <h4>Rata-rata Ukuran</h4>
+        <p id="statAvg">0 KB</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORM -->
+  <section>
+    <h2><i class="fas fa-upload"></i> Upload Berkas</h2>
+    <form id="fileForm">
+      <input type="hidden" id="index">
+      <input type="text" id="nama" placeholder="Nama Berkas" required>
+      <div>
+        <label for="kategori">Kategori</label>
+        <select id="kategori" required>
+          <option value="">Pilih Kategori</option>
+          <option value="Dokumen">📄 Dokumen</option>
+          <option value="Gambar">🖼️ Gambar</option>
+          <option value="Video">🎬 Video</option>
+          <option value="Audio">🎵 Audio</option>
+          <option value="Arsip">📦 Arsip</option>
+        </select>
+      </div>
+      <input type="number" id="ukuran" placeholder="Ukuran (KB)" required min="1">
+      <button type="submit"><i class="fas fa-save"></i> Simpan Berkas</button>
+    </form>
+  </section>
+
+  <!-- SEARCH & FILTER -->
+  <section>
+    <h2><i class="fas fa-search"></i> Filter & Pencarian</h2>
+    <div class="search-container">
+      <input type="text" id="searchInput" placeholder="Cari nama berkas...">
+      <label for="filterKategori">Filter Kategori</label>
+      <select id="filterKategori">
+        <option value="">Semua Kategori</option>
+        <option value="Dokumen">📄 Dokumen</option>
+        <option value="Gambar">🖼️ Gambar</option>
+        <option value="Video">🎬 Video</option>
+        <option value="Audio">🎵 Audio</option>
+        <option value="Arsip">📦 Arsip</option>
+      </select>
+      <button onclick="resetFilter()" class="reset-btn">
+        <i class="fas fa-redo"></i> Reset
+      </button>
+    </div>
+  </section>
+
+  <!-- LIST -->
+  <section>
+    <h2><i class="fas fa-list"></i> Daftar Berkas</h2>
+    <div id="emptyState" class="empty-state">
+      <i class="fas fa-inbox empty-icon"></i>
+      <p>Belum ada berkas. Mulai dengan menambahkan berkas baru!</p>
+    </div>
+    <table id="fileTable" class="hidden">
+      <thead>
+        <tr>
+          <th><i class="fas fa-file"></i> Nama</th>
+          <th><i class="fas fa-tag"></i> Kategori</th>
+          <th><i class="fas fa-weight"></i> Ukuran</th>
+          <th><i class="fas fa-calendar"></i> Tanggal</th>
+          <th><i class="fas fa-cog"></i> Aksi</th>
+        </tr>
+      </thead>
+      <tbody id="fileList"></tbody>
+    </table>
+  </section>
+
+</main>
+
+<footer>
+  <p>&copy; 2026 File Management System - Manajemen Berkas Modern</p>
+</footer>
+
+<script src="js/storage.js"></script>
+<script src="js/files.js"></script>
+</body>
+</html>
